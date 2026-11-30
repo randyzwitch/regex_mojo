@@ -16,7 +16,7 @@ def _bits(program: Program, pc: Int) -> SIMD[DType.uint8, 16]:
     elif op == OP_CLASS:
         words = program.class_ascii.unsafe_ptr().unsafe_load[width=2](2 * arg)
     else:
-        words = SIMD[DType.uint64, 2](UInt64.MAX)
+        words = SIMD[DType.uint64, 2](UInt64.max)
         if op != OP_ANY:
             words[0] &= ~(UInt64(1) << 10)
     return bitcast[DType.uint8, 16](words)

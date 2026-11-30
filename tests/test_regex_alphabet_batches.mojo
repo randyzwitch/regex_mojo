@@ -20,7 +20,7 @@ def _check_alphabet_batches(mut program: Program) raises:
             points.append(boundary - 1)
         if boundary < 0x10FFFF:
             points.append(boundary + 1)
-    points.extend([0x7F, 0x80, 0x7FF, 0x800, 0xD800, 0x110000, UInt32.MAX])
+    points.extend([0x7F, 0x80, 0x7FF, 0x800, 0xD800, 0x110000, UInt32.max])
     for budget in [0, 16, 17, 272, 273, 1024, 4369]:
         build_alphabet_lookup(
             program.boundaries, program.interval_class, budget

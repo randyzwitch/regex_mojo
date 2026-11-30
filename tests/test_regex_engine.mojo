@@ -712,7 +712,7 @@ def test_unicode_class_directories_and_budget() raises:
             if boundary < 0x10FFFF:
                 points.append(boundary + 1)
         points.append(0x110000)
-        points.append(UInt32.MAX)
+        points.append(UInt32.max)
         var word_assertions = program.looks & LOOK_UNICODE_WORD != 0
         for budget in budgets:
             build_unicode_membership(

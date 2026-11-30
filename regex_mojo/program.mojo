@@ -48,7 +48,7 @@ comptime OP_FAIL: UInt8 = 9
 # Reject larger programs to bound compilation memory and automaton size.
 comptime MAX_INSTRUCTIONS = 500_000
 # Special DFA states encode up to three ASCII exclusions in seven-bit lanes.
-comptime SUFFIX_LIMIT = Int(Int32.MIN) + (1 << 23)
+comptime SUFFIX_LIMIT = Int(Int32.min) + (1 << 23)
 
 
 @always_inline
@@ -138,9 +138,9 @@ struct Program(Movable, Sized):
         if accept < 0 or self.op[accept] != OP_MATCH:
             return 0
         if op == OP_ANY:
-            return Int32.MIN
+            return Int32.min
         if op == OP_ANY_NOT_NL:
-            return Int32.MIN | Int32((1 << 21) | 10)
+            return Int32.min | Int32((1 << 21) | 10)
         ref ranges = self.class_ranges[Int(self.arg[pc])]
         if len(ranges) == 0 or ranges[len(ranges) - 1] != MAX_CODEPOINT:
             return 0
@@ -157,7 +157,7 @@ struct Program(Movable, Sized):
                     count += 1
                     next += 1
             next = ranges[i + 1] + 1
-        return Int32.MIN | Int32(bytes | UInt32(count << 21))
+        return Int32.min | Int32(bytes | UInt32(count << 21))
 
     def emit(mut self, op: UInt8, next: Int = -1, arg: Int = 0) raises -> Int:
         if len(self.op) >= MAX_INSTRUCTIONS:
@@ -255,8 +255,8 @@ def _build_two_byte_membership(mut program: Program):
             for word in range(lo >> 6, (hi >> 6) + 1):
                 var low = max(lo - 64 * word, 0)
                 var high = min(hi - 64 * word, 63)
-                var mask = (UInt64.MAX << UInt64(low)) & (
-                    UInt64.MAX >> UInt64(63 - high)
+                var mask = (UInt64.max << UInt64(low)) & (
+                    UInt64.max >> UInt64(63 - high)
                 )
                 program.class_ascii[base + 30 * cls + word] |= mask
 
