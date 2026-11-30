@@ -33,7 +33,7 @@ def _check_program(mut program: Program) raises:
         if boundary < 0x10FFFF:
             points.append(boundary + 1)
     points.append(0x110000)
-    points.append(UInt32.MAX)
+    points.append(UInt32.max)
     for budget in [0, 16, 17, 272, 273, 1024, 4369]:
         build_alphabet_lookup(
             program.boundaries, program.interval_class, budget

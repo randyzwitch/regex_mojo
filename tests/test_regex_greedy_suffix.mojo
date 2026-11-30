@@ -97,7 +97,7 @@ def test_greedy_suffix_scans_vectors_and_respects_search_start() raises:
     var sample = String("a中𐐀" * 7 + "x" + "a" * 17 + "y\x00" + "a" * 33)
     var bytes = _span(sample)
     for count in range(1, 4):
-        var code = Int32.MIN | Int32((count << 21) | (120 << 7) | (121 << 14))
+        var code = Int32.min | Int32((count << 21) | (120 << 7) | (121 << 14))
         for start in range(len(bytes) + 1):
             for width in range(36):
                 var end = min(len(bytes), start + width)
