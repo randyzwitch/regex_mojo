@@ -7,20 +7,20 @@ matching state private to each worker. It depends only on the Mojo standard
 library and [unicode_mojo](https://github.com/randyzwitch/unicode_mojo).
 
 This is experimental software. The package supports Mojo
-`>=1.3.0.dev2026111005,<2` on Linux x86-64, Linux ARM64, and macOS ARM64.
+`>=1.3.0,<2` on Linux x86-64, Linux ARM64, and macOS ARM64.
 Pixi installs the Mojo source for use with the compiler in your environment.
 
 ## Install
 
 With Pixi **0.84.2**, enable `preview = ["pixi-build"]` in your workspace and
 include the `https://prefix.dev/pixi-build-backends` channel, along with
-`https://conda.modular.com/max-nightly`, `https://conda.modular.com/max`, and
+`https://conda.modular.com/max`, and
 `conda-forge`. Add:
 
 ```toml
 [dependencies]
 regex_mojo = { git = "https://github.com/randyzwitch/regex_mojo.git", branch = "main" }
-mojo = ">=1.3.0.dev2026111005,<2"
+mojo = ">=1.3.0,<2"
 ```
 
 Commit `pixi.lock` to record the resolved Git revision, or replace `branch`

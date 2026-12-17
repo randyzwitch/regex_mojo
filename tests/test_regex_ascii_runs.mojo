@@ -35,7 +35,7 @@ def test_ascii_runs_match_scalar_predicates_at_all_alignments() raises:
     var ptr = (
         bytes.unsafe_ptr()
         .unsafe_mut_cast[False]()
-        .unsafe_origin_cast[ImmutAnyOrigin]()
+        .unsafe_origin_cast[ImmAnyOrigin]()
     )
     for pattern in patterns:
         var regex = Regex(pattern)
@@ -47,7 +47,7 @@ def test_ascii_runs_match_scalar_predicates_at_all_alignments() raises:
             for i in range(len(bytes)):
                 bytes[i] = UInt8(byte)
             for offset in range(16):
-                var span = Span[UInt8, ImmutAnyOrigin](
+                var span = Span[UInt8, ImmAnyOrigin](
                     unsafe_ptr=ptr.unsafe_offset(offset), length=129
                 )
                 var accepts = byte < 128 and program.step(pc, UInt32(byte))
@@ -71,7 +71,7 @@ def test_ascii_runs_match_scalar_predicates_at_all_alignments() raises:
         for i in range(len(bytes)):
             bytes[i] = 97
         bytes[bad] = 98
-        var span = Span[UInt8, ImmutAnyOrigin](unsafe_ptr=ptr, length=130)
+        var span = Span[UInt8, ImmAnyOrigin](unsafe_ptr=ptr, length=130)
         assert_equal(scan_ascii_run[False](program, pc, span, 1, 129), bad)
         assert_equal(scan_ascii_run[True](program, pc, span, 129, 1), bad + 1)
     _ = bytes

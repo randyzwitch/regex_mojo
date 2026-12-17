@@ -6,9 +6,7 @@ from std.memory import pack_bits
 @always_inline
 def _exit[
     reverse: Bool, count: Int
-](
-    text: Span[UInt8, ImmutAnyOrigin], var at: Int, bound: Int, code: Int32
-) -> Int:
+](text: Span[UInt8, ImmAnyOrigin], var at: Int, bound: Int, code: Int32) -> Int:
     var packed = UInt32(code)
     var a = UInt8(packed & 127)
     var b = UInt8((packed >> 7) & 127)
@@ -65,7 +63,7 @@ def _exit[
 @always_inline
 def suffix_end[
     reverse: Bool
-](text: Span[UInt8, ImmutAnyOrigin], at: Int, bound: Int, code: Int32) -> Int:
+](text: Span[UInt8, ImmAnyOrigin], at: Int, bound: Int, code: Int32) -> Int:
     var count = Int((UInt32(code) >> 21) & 3)
     if count == 0:
         return bound

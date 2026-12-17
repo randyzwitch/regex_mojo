@@ -75,7 +75,7 @@ struct OnePass(Movable):
     ](
         self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         start: Int,
         end: Int,
         mut current: List[Int],
@@ -94,7 +94,7 @@ struct OnePass(Movable):
     ](
         self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         start: Int,
         end: Int,
         mut current: List[Int],
@@ -232,7 +232,7 @@ struct OnePass(Movable):
     ](
         self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         end: Int,
         floor: Int,
         mut current: List[Int],
@@ -251,7 +251,7 @@ struct OnePass(Movable):
     ](
         self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         end: Int,
         floor: Int,
         mut current: List[Int],
@@ -382,7 +382,7 @@ struct CaptureTables(Movable):
 def _holds(
     program: Program,
     var flags: UInt32,
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     at: Int,
 ) -> Bool:
     while flags:
@@ -517,7 +517,7 @@ def compile_onepass(program: Program) -> OnePass:
     return result^
 
 
-def ascii_span(text: Span[UInt8, ImmutAnyOrigin], start: Int, end: Int) -> Bool:
+def ascii_span(text: Span[UInt8, ImmAnyOrigin], start: Int, end: Int) -> Bool:
     """Whether a span can use byte-indexed one-pass capture transitions."""
     var p = text.unsafe_ptr()
     var at = start

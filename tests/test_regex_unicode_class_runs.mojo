@@ -86,7 +86,7 @@ def test_batched_unicode_classes_match_ranges_pages_and_directory_budgets() rais
 
 def _check_consumed[
     width: Int
-](program: Program, text: Span[UInt8, ImmutAnyOrigin]) raises:
+](program: Program, text: Span[UInt8, ImmAnyOrigin]) raises:
     var stop = _scan_class_width[width, False](program, 0, text, 0, len(text))
     assert_true(stop >= 0 and stop <= len(text))
     var at = 0
@@ -116,14 +116,14 @@ def test_unicode_class_runs_keep_malformed_and_truncated_gathers_in_bounds() rai
     var ptr = (
         bytes.unsafe_ptr()
         .unsafe_mut_cast[False]()
-        .unsafe_origin_cast[ImmutAnyOrigin]()
+        .unsafe_origin_cast[ImmAnyOrigin]()
     )
     for a in range(256):
         for b in range(256):
             for k in range(0, 64, 2):
                 bytes[k] = UInt8(a)
                 bytes[k + 1] = UInt8(b)
-            var span = Span[UInt8, ImmutAnyOrigin](unsafe_ptr=ptr, length=64)
+            var span = Span[UInt8, ImmAnyOrigin](unsafe_ptr=ptr, length=64)
             _check_consumed[2](program, span)
             _check_consumed[3](program, span)
             _check_consumed[4](program, span)
@@ -152,7 +152,7 @@ def test_unicode_class_runs_keep_malformed_and_truncated_gathers_in_bounds() rai
                         bytes[k + 3] = d
                     for offset in [0, 1, 3, 15]:
                         for length in [15, 16, 17, 31, 32, 33]:
-                            var span = Span[UInt8, ImmutAnyOrigin](
+                            var span = Span[UInt8, ImmAnyOrigin](
                                 unsafe_ptr=ptr.unsafe_offset(offset),
                                 length=length,
                             )

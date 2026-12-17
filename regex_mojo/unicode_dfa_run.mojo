@@ -12,7 +12,7 @@ def _scan_width[
     program: Program,
     transitions: List[Int32],
     offset: Int,
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     var at: Int,
     end: Int,
     expected: Int32,
@@ -56,7 +56,7 @@ def _scan_width[
 
 @always_inline
 def has_packet_layout(
-    text: Span[UInt8, ImmutAnyOrigin], at: Int, width: Int
+    text: Span[UInt8, ImmAnyOrigin], at: Int, width: Int
 ) -> Bool:
     """Whether sixteen readable bytes have one complete fixed-width layout.
     The caller bounds the load. Code point validity and cached transitions
@@ -76,7 +76,7 @@ def scan_unicode_self_loop(
     program: Program,
     transitions: List[Int32],
     offset: Int,
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     at: Int,
     end: Int,
     expected: Int32,

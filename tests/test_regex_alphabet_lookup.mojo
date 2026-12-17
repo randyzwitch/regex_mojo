@@ -96,10 +96,8 @@ def test_wide_alphabet_dfa_captures_match_independent_vm() raises:
         ref program = regex._compiled[].forward
         var expected = List[Int](length=program.slot_count, fill=-1)
         for text in texts:
-            var span = Span[UInt8, ImmutAnyOrigin](
-                unsafe_ptr=text.unsafe_ptr().unsafe_origin_cast[
-                    ImmutAnyOrigin
-                ](),
+            var span = Span[UInt8, ImmAnyOrigin](
+                unsafe_ptr=text.unsafe_ptr().unsafe_origin_cast[ImmAnyOrigin](),
                 length=text.byte_length(),
             )
             for start in [0, 1]:

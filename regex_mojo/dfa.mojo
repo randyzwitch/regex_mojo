@@ -387,7 +387,7 @@ struct LazyDFA(Movable):
         return Int32(-((offset << 2) | tags) - 3)
 
     def _context(
-        self, program: Program, text: Span[UInt8, ImmutAnyOrigin], at: Int
+        self, program: Program, text: Span[UInt8, ImmAnyOrigin], at: Int
     ) -> Int:
         """The search context at `at`: 0 at the text's edge, 1 next to a
         newline, 2 next to an ASCII word character, 3 next to a Unicode-only
@@ -411,7 +411,7 @@ struct LazyDFA(Movable):
     def start_state(
         mut self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         at: Int,
         anchored: Bool,
     ) -> Int32:
@@ -485,7 +485,7 @@ struct LazyDFA(Movable):
 
     @always_inline
     def _class_at(
-        self, program: Program, text: Span[UInt8, ImmutAnyOrigin], at: Int
+        self, program: Program, text: Span[UInt8, ImmAnyOrigin], at: Int
     ) -> Tuple[Int, Int]:
         """The class of the code point at `at` and its byte width."""
         var b = text.unsafe_ptr()[unsafe_offset=at]
@@ -500,7 +500,7 @@ struct LazyDFA(Movable):
     ](
         self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         var off: Int,
         var at: Int,
         end: Int,
@@ -549,7 +549,7 @@ struct LazyDFA(Movable):
     def _advance_unicode_cached(
         self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         var off: Int,
         var at: Int,
         end: Int,
@@ -597,7 +597,7 @@ struct LazyDFA(Movable):
     def _advance_unicode_self_loop(
         self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         off: Int,
         var at: Int,
         end: Int,
@@ -636,7 +636,7 @@ struct LazyDFA(Movable):
         mut self,
         program: Program,
         prefilter: Prefilter,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         start: Int,
         anchored: Bool,
         earliest: Bool,
@@ -654,7 +654,7 @@ struct LazyDFA(Movable):
         mut self,
         program: Program,
         prefilter: Prefilter,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         start: Int,
         anchored: Bool,
         earliest: Bool,
@@ -670,7 +670,7 @@ struct LazyDFA(Movable):
         mut self,
         program: Program,
         prefilter: Prefilter,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         start: Int,
         anchored: Bool,
         earliest: Bool,
@@ -720,7 +720,7 @@ struct LazyDFA(Movable):
         mut self,
         program: Program,
         prefilter: Prefilter,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         var at: Int,
         var off: Int,
         var last: Int,
@@ -752,7 +752,7 @@ struct LazyDFA(Movable):
         mut self,
         program: Program,
         prefilter: Prefilter,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         var at: Int,
         var off: Int,
         var last: Int,
@@ -779,7 +779,7 @@ struct LazyDFA(Movable):
         mut self,
         program: Program,
         prefilter: Prefilter,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         var at: Int,
         var off: Int,
         var last: Int,
@@ -913,7 +913,7 @@ struct LazyDFA(Movable):
     def find_reverse(
         mut self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         end: Int,
         floor: Int,
     ) -> Int:
@@ -925,7 +925,7 @@ struct LazyDFA(Movable):
     def _find_reverse_suffix(
         mut self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         end: Int,
         floor: Int,
     ) -> Int:
@@ -937,7 +937,7 @@ struct LazyDFA(Movable):
     ](
         mut self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         end: Int,
         floor: Int,
     ) -> Int:
@@ -1063,20 +1063,20 @@ struct Prefilter(Copyable, Movable):
     def active(self) -> Bool:
         return len(self.prefix) > 0 or len(self.sets) > 0
 
-    def find(self, text: Span[UInt8, ImmutAnyOrigin], at: Int) -> Int:
+    def find(self, text: Span[UInt8, ImmAnyOrigin], at: Int) -> Int:
         if len(self.prefix) > 0:
             return find_literal(text, self.prefix, at)
         return find_sets(text, self.sets, at)
 
     @no_inline
-    def _find_literals(self, text: Span[UInt8, ImmutAnyOrigin], at: Int) -> Int:
+    def _find_literals(self, text: Span[UInt8, ImmAnyOrigin], at: Int) -> Int:
         if self.literal_width == 3:
             return self._find_teddy[3](text, at)
         return self._find_teddy[2](text, at)
 
     def _find_teddy[
         depth: Int
-    ](self, text: Span[UInt8, ImmutAnyOrigin], at: Int) -> Int:
+    ](self, text: Span[UInt8, ImmAnyOrigin], at: Int) -> Int:
         """Nibble lookup masks test up to eight prefixes together. Each
         bit names one literal, so intersecting all masks preserves byte
         correlations without a loop over literals in the vector scan.
@@ -1123,7 +1123,7 @@ struct Prefilter(Copyable, Movable):
 
 
 def _literal_at(
-    text: Span[UInt8, ImmutAnyOrigin], literals: List[List[UInt8]], at: Int
+    text: Span[UInt8, ImmAnyOrigin], literals: List[List[UInt8]], at: Int
 ) -> Bool:
     for literal in literals:
         if _literal_matches(text, literal, at):
@@ -1133,7 +1133,7 @@ def _literal_at(
 
 @always_inline
 def _literal_matches(
-    text: Span[UInt8, ImmutAnyOrigin], literal: List[UInt8], at: Int
+    text: Span[UInt8, ImmAnyOrigin], literal: List[UInt8], at: Int
 ) -> Bool:
     if len(literal) > len(text) - at:
         return False
@@ -1145,7 +1145,7 @@ def _literal_matches(
 
 
 @always_inline
-def _in_set(sets: Pointer[UInt8, ImmutAnyOrigin], k: Int, b: UInt8) -> Bool:
+def _in_set(sets: Pointer[UInt8, ImmAnyOrigin], k: Int, b: UInt8) -> Bool:
     var q = sets.unsafe_offset(4 * k)
     return (
         b == q[unsafe_offset=0]
@@ -1156,7 +1156,7 @@ def _in_set(sets: Pointer[UInt8, ImmutAnyOrigin], k: Int, b: UInt8) -> Bool:
 
 
 def find_sets(
-    text: Span[UInt8, ImmutAnyOrigin], sets: List[UInt8], at: Int
+    text: Span[UInt8, ImmAnyOrigin], sets: List[UInt8], at: Int
 ) -> Int:
     """The first position at or after `at` where every byte set of the
     sequence matches in turn, or -1. Candidates come 32 at a time from the
@@ -1169,7 +1169,7 @@ def find_sets(
     var q = (
         sets.unsafe_ptr()
         .unsafe_mut_cast[False]()
-        .unsafe_origin_cast[ImmutAnyOrigin]()
+        .unsafe_origin_cast[ImmAnyOrigin]()
     )
     comptime lanes = 32
     var f0 = SIMD[DType.uint8, lanes](sets[0])
@@ -1213,8 +1213,8 @@ def find_sets(
 
 @always_inline
 def _verify_literal(
-    hay: Pointer[UInt8, ImmutAnyOrigin],
-    needle: Pointer[UInt8, ImmutAnyOrigin],
+    hay: Pointer[UInt8, ImmAnyOrigin],
+    needle: Pointer[UInt8, ImmAnyOrigin],
     length: Int,
     base: Int,
     var candidates: UInt64,
@@ -1236,8 +1236,8 @@ def _verify_literal(
 def _literal_chunk[
     lanes: Int
 ](
-    hay: Pointer[UInt8, ImmutAnyOrigin],
-    needle: Pointer[UInt8, ImmutAnyOrigin],
+    hay: Pointer[UInt8, ImmAnyOrigin],
+    needle: Pointer[UInt8, ImmAnyOrigin],
     length: Int,
     at: Int,
     firsts: SIMD[DType.uint8, lanes],
@@ -1260,12 +1260,12 @@ def _literal_chunk[
 
 
 def find_literal(
-    text: Span[UInt8, ImmutAnyOrigin], needle: List[UInt8], at: Int
+    text: Span[UInt8, ImmAnyOrigin], needle: List[UInt8], at: Int
 ) -> Int:
     """Memmem: the first occurrence of `needle` at or after `at`, or -1."""
     return find_literal_bytes(
         text,
-        needle.unsafe_ptr().unsafe_origin_cast[ImmutAnyOrigin](),
+        needle.unsafe_ptr().unsafe_origin_cast[ImmAnyOrigin](),
         len(needle),
         at,
     )
@@ -1273,8 +1273,8 @@ def find_literal(
 
 @no_inline
 def find_literal_bytes(
-    text: Span[UInt8, ImmutAnyOrigin],
-    p: Pointer[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
+    p: Pointer[UInt8, ImmAnyOrigin],
     m: Int,
     at: Int,
 ) -> Int:
