@@ -4,9 +4,9 @@ from regex_mojo import Matcher, Regex
 from regex_mojo.syntax import LOOK_UNICODE_WORD
 
 
-def _span(text: String) -> Span[UInt8, ImmutAnyOrigin]:
-    return Span[UInt8, ImmutAnyOrigin](
-        unsafe_ptr=text.unsafe_ptr().unsafe_origin_cast[ImmutAnyOrigin](),
+def _span(text: String) -> Span[UInt8, ImmAnyOrigin]:
+    return Span[UInt8, ImmAnyOrigin](
+        unsafe_ptr=text.unsafe_ptr().unsafe_origin_cast[ImmAnyOrigin](),
         length=text.byte_length(),
     )
 

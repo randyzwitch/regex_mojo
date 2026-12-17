@@ -29,7 +29,7 @@ from .syntax import (
 
 
 @always_inline
-def decode(text: Span[UInt8, ImmutAnyOrigin], at: Int) -> Int:
+def decode(text: Span[UInt8, ImmAnyOrigin], at: Int) -> Int:
     """The code point at `at` and its width, packed as `cp << 3 | width`.
     Truncated sequences decode as U+FFFD, one byte wide."""
     var p = text.unsafe_ptr()
@@ -67,7 +67,7 @@ def decode(text: Span[UInt8, ImmutAnyOrigin], at: Int) -> Int:
 
 
 @always_inline
-def previous_start(text: Span[UInt8, ImmutAnyOrigin], at: Int) -> Int:
+def previous_start(text: Span[UInt8, ImmAnyOrigin], at: Int) -> Int:
     """Where the code point ending at `at` begins."""
     var p = text.unsafe_ptr()
     var i = at - 1
@@ -87,7 +87,7 @@ def _ascii_word(cp: UInt32) -> Bool:
 
 
 def look_holds(
-    program: Program, look: UInt32, text: Span[UInt8, ImmutAnyOrigin], at: Int
+    program: Program, look: UInt32, text: Span[UInt8, ImmAnyOrigin], at: Int
 ) -> Bool:
     """Whether a zero-width assertion holds at byte offset `at`."""
     var n = len(text)
@@ -173,7 +173,7 @@ struct PikeVM(Movable):
     def _follow(
         mut self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         start_pc: Int,
         at: Int,
         into_next: Bool,
@@ -234,7 +234,7 @@ struct PikeVM(Movable):
     def search(
         mut self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         start: Int,
         end: Int,
         anchored: Bool,

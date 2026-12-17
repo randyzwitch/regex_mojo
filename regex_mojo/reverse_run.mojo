@@ -5,7 +5,7 @@ from .program import OP_CHAR, OP_CLASS, OP_ANY, Program
 
 @always_inline
 def _decode_previous(
-    text: Span[UInt8, ImmutAnyOrigin], at: Int
+    text: Span[UInt8, ImmAnyOrigin], at: Int
 ) -> Tuple[Int, UInt32]:
     """Decode the previous character without rereading its UTF8 bytes.
     A proved header/continuation layout has the scalar decoder's exact
@@ -40,7 +40,7 @@ def _decode_previous(
 def _scan_class(
     program: Program,
     id: Int,
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     var at: Int,
     floor: Int,
 ) -> Int:
@@ -59,7 +59,7 @@ def _scan_other[
     literal: Bool, exclude_newline: Bool
 ](
     codepoint: UInt32,
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     var at: Int,
     floor: Int,
 ) -> Int:
@@ -81,7 +81,7 @@ def _scan_other[
 def scan_reverse_run(
     program: Program,
     pc: Int,
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     at: Int,
     floor: Int,
 ) -> Int:

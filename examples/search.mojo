@@ -7,8 +7,8 @@ def main() raises:
     var pattern = cached_pattern("(?P<word>\\p{L}+)-(\\d+)")
     var matcher = Matcher(pattern)
     var text = String("café-42")
-    var bytes = Span[UInt8, ImmutAnyOrigin](
-        unsafe_ptr=text.unsafe_ptr().unsafe_origin_cast[ImmutAnyOrigin](),
+    var bytes = Span[UInt8, ImmAnyOrigin](
+        unsafe_ptr=text.unsafe_ptr().unsafe_origin_cast[ImmAnyOrigin](),
         length=text.byte_length(),
     )
     assert_true(matcher.captures(bytes))

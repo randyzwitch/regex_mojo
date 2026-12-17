@@ -544,7 +544,7 @@ struct _Compiled(Movable):
 
 @no_inline
 def _find_class(
-    program: Program, text: Span[UInt8, ImmutAnyOrigin], at: Int
+    program: Program, text: Span[UInt8, ImmAnyOrigin], at: Int
 ) -> Tuple[Int, Int]:
     """A whole pattern consisting of one class, with optional captures.
     Its only consuming instruction uses class zero; no assertion or
@@ -568,7 +568,7 @@ def _find_class(
     return (-1, -1)
 
 
-def _may_match(c: _Compiled, text: Span[UInt8, ImmutAnyOrigin]) -> Bool:
+def _may_match(c: _Compiled, text: Span[UInt8, ImmAnyOrigin]) -> Bool:
     """False when a match is impossible: an anchored pattern whose prefix
     does not start the text, or a required literal the text lacks."""
     ref prefix = c.prefilter.prefix
@@ -776,7 +776,7 @@ struct Matcher(Movable):
         self._position = 0
         self._last_end = -1
 
-    def is_match(mut self, text: Span[UInt8, ImmutAnyOrigin]) -> Bool:
+    def is_match(mut self, text: Span[UInt8, ImmAnyOrigin]) -> Bool:
         """Whether the pattern matches anywhere in `text`."""
         ref c = self.regex._compiled[]
         if c.literal:
@@ -795,7 +795,7 @@ struct Matcher(Movable):
         return end >= 0
 
     def find(
-        mut self, text: Span[UInt8, ImmutAnyOrigin], start: Int = 0
+        mut self, text: Span[UInt8, ImmAnyOrigin], start: Int = 0
     ) -> Tuple[Int, Int]:
         """The leftmost-first match starting at or after `start`, as byte
         offsets (start, end), or (-1, -1). Assertions see the whole text."""
@@ -841,7 +841,7 @@ struct Matcher(Movable):
         return (self.slots[0], self.slots[1])
 
     def captures(
-        mut self, text: Span[UInt8, ImmutAnyOrigin], start: Int = 0
+        mut self, text: Span[UInt8, ImmAnyOrigin], start: Int = 0
     ) -> Bool:
         """Find the leftmost-first match at or after `start` and fill
         `slots`: group g spans `slots[2g] : slots[2g + 1]`, -1 when it took
@@ -920,7 +920,7 @@ struct Matcher(Movable):
             return False
         return self._groups(text, m[0], m[1])
 
-    def _direct_captures(self, text: Span[UInt8, ImmutAnyOrigin]) -> Bool:
+    def _direct_captures(self, text: Span[UInt8, ImmAnyOrigin]) -> Bool:
         """Skip preliminary DFA passes for anchored capture searches when the
         bounded backtracker can cover the text. It can find the known start
         and record captures in one pass instead of walking the same span
@@ -932,7 +932,7 @@ struct Matcher(Movable):
             and Backtracker.fits(c.forward, 0, len(text))
         )
 
-    def _anchored_captures(mut self, text: Span[UInt8, ImmutAnyOrigin]) -> Bool:
+    def _anchored_captures(mut self, text: Span[UInt8, ImmAnyOrigin]) -> Bool:
         """The match of an anchored pattern, with its groups in `slots`,
         found by the backtracker alone."""
         ref c = self.regex._compiled[]
@@ -943,7 +943,7 @@ struct Matcher(Movable):
         )
 
     def _groups(
-        mut self, text: Span[UInt8, ImmutAnyOrigin], begin: Int, end: Int
+        mut self, text: Span[UInt8, ImmAnyOrigin], begin: Int, end: Int
     ) -> Bool:
         """Capture positions for the match known to span [begin, end)."""
         ref c = self.regex._compiled[]
@@ -970,14 +970,14 @@ struct Matcher(Movable):
         self._position = 0
         self._last_end = -1
 
-    def next(mut self, text: Span[UInt8, ImmutAnyOrigin]) -> Tuple[Int, Int]:
+    def next(mut self, text: Span[UInt8, ImmAnyOrigin]) -> Tuple[Int, Int]:
         """Return the next non-overlapping match after reset, or (-1, -1). Skip
         an empty match ending at the previous match's end by advancing one
         code point before searching again, guaranteeing iterator progress."""
         return self._next[False](text)
 
     def _capture_span(
-        mut self, text: Span[UInt8, ImmutAnyOrigin], start: Int
+        mut self, text: Span[UInt8, ImmAnyOrigin], start: Int
     ) -> Tuple[Int, Int]:
         if self.captures(text, start):
             return (self.slots[0], self.slots[1])
@@ -985,7 +985,7 @@ struct Matcher(Movable):
 
     def _next[
         groups: Bool
-    ](mut self, text: Span[UInt8, ImmutAnyOrigin]) -> Tuple[Int, Int]:
+    ](mut self, text: Span[UInt8, ImmAnyOrigin]) -> Tuple[Int, Int]:
         var n = len(text)
         if self._position > n:
             return (-1, -1)
@@ -1013,7 +1013,7 @@ struct Matcher(Movable):
         self._last_end = m[1]
         return m
 
-    def count(mut self, text: Span[UInt8, ImmutAnyOrigin]) -> Int:
+    def count(mut self, text: Span[UInt8, ImmAnyOrigin]) -> Int:
         """Non-overlapping matches, as `regex::Regex::find_iter` counts
         them."""
         self.reset()
@@ -1024,7 +1024,7 @@ struct Matcher(Movable):
 
     def replace(
         mut self,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         template: Template,
         limit: Int,
         mut out: List[UInt8],
@@ -1073,7 +1073,7 @@ struct Matcher(Movable):
 
     def expand(
         self,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         template: Template,
         mut out: List[UInt8],
     ):

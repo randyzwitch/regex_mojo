@@ -10,7 +10,7 @@ from .test_regex_engine import _span
 def _reference(
     program: Program,
     pc: Int,
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     var at: Int,
     floor: Int,
 ) -> Int:
@@ -23,7 +23,7 @@ def _reference(
     return at
 
 
-def _check(program: Program, text: Span[UInt8, ImmutAnyOrigin]) raises:
+def _check(program: Program, text: Span[UInt8, ImmAnyOrigin]) raises:
     for pc in range(len(program)):
         if not consumes(program.op[pc]):
             continue
@@ -60,7 +60,7 @@ def test_reverse_runs_preserve_malformed_complete_span_decode() raises:
     var ptr = (
         bytes.unsafe_ptr()
         .unsafe_mut_cast[False]()
-        .unsafe_origin_cast[ImmutAnyOrigin]()
+        .unsafe_origin_cast[ImmAnyOrigin]()
     )
     var unit: List[UInt8] = [
         0x61,
@@ -82,7 +82,7 @@ def test_reverse_runs_preserve_malformed_complete_span_decode() raises:
                     bytes[k] = unit[k % len(unit)]
                 bytes[position] = UInt8(value)
                 for offset in [0, 1, 3]:
-                    var span = Span[UInt8, ImmutAnyOrigin](
+                    var span = Span[UInt8, ImmAnyOrigin](
                         unsafe_ptr=ptr.unsafe_offset(offset), length=24
                     )
                     _check(regex._compiled[].forward, span)
@@ -138,7 +138,7 @@ def test_reverse_decode_covers_every_unicode_scalar() raises:
     var ptr = (
         bytes.unsafe_ptr()
         .unsafe_mut_cast[False]()
-        .unsafe_origin_cast[ImmutAnyOrigin]()
+        .unsafe_origin_cast[ImmAnyOrigin]()
     )
     for cp in range(0x110000):
         if cp >= 0xD800 and cp <= 0xDFFF:
@@ -161,14 +161,14 @@ def test_reverse_decode_covers_every_unicode_scalar() raises:
             bytes[2] = UInt8(0x80 | ((cp >> 12) & 63))
             bytes[3] = UInt8(0x80 | ((cp >> 6) & 63))
             bytes[4] = UInt8(0x80 | (cp & 63))
-        var span = Span[UInt8, ImmutAnyOrigin](unsafe_ptr=ptr, length=width + 1)
+        var span = Span[UInt8, ImmAnyOrigin](unsafe_ptr=ptr, length=width + 1)
         var prev, actual = _decode_previous(span, len(span))
         assert_equal(prev, 1)
         assert_equal(actual, UInt32(cp))
     _ = bytes
 
 
-def _check_decode(text: Span[UInt8, ImmutAnyOrigin]) raises:
+def _check_decode(text: Span[UInt8, ImmAnyOrigin]) raises:
     for at in range(1, len(text) + 1):
         var prev = previous_start(text, at)
         var expected = UInt32(decode(text, prev) >> 3)
@@ -182,7 +182,7 @@ def test_reverse_decode_matches_full_span_on_malformed_bytes() raises:
     var ptr = (
         bytes.unsafe_ptr()
         .unsafe_mut_cast[False]()
-        .unsafe_origin_cast[ImmutAnyOrigin]()
+        .unsafe_origin_cast[ImmAnyOrigin]()
     )
     for a in range(256):
         for b in range(256):
@@ -190,7 +190,7 @@ def test_reverse_decode_matches_full_span_on_malformed_bytes() raises:
                 bytes[k] = UInt8(a if k % 2 == 0 else b)
             for offset in [0, 1]:
                 _check_decode(
-                    Span[UInt8, ImmutAnyOrigin](
+                    Span[UInt8, ImmAnyOrigin](
                         unsafe_ptr=ptr.unsafe_offset(offset), length=8
                     )
                 )
@@ -217,6 +217,6 @@ def test_reverse_decode_matches_full_span_on_malformed_bytes() raises:
                     bytes[3] = UInt8(d)
                     bytes[4] = 33
                     _check_decode(
-                        Span[UInt8, ImmutAnyOrigin](unsafe_ptr=ptr, length=5)
+                        Span[UInt8, ImmAnyOrigin](unsafe_ptr=ptr, length=5)
                     )
     _ = bytes

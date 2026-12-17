@@ -16,7 +16,6 @@ from unicode_mojo.ranges import (
     intersect,
     negate,
     symmetric_difference,
-    union,
 )
 from unicode_mojo.properties import (
     digit_ranges,

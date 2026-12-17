@@ -10,7 +10,7 @@ from .test_regex_engine import _span
 def _reference_scan(
     program: Program,
     table: List[Int32],
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     var at: Int,
     end: Int,
     expected: Int32,
@@ -142,7 +142,7 @@ def test_unicode_dfa_packets_leave_malformed_truncated_and_mixed_input_unconsume
     var ptr = (
         bytes.unsafe_ptr()
         .unsafe_mut_cast[False]()
-        .unsafe_origin_cast[ImmutAnyOrigin]()
+        .unsafe_origin_cast[ImmAnyOrigin]()
     )
     var units: List[List[UInt8]] = [
         [0xCE, 0xB1],
@@ -169,7 +169,7 @@ def test_unicode_dfa_packets_leave_malformed_truncated_and_mixed_input_unconsume
                             (k + len(unit) - offset % len(unit)) % len(unit)
                         ]
                     bytes[offset + bad] = UInt8(value)
-                    var span = Span[UInt8, ImmutAnyOrigin](
+                    var span = Span[UInt8, ImmAnyOrigin](
                         unsafe_ptr=ptr, length=80
                     )
                     for size in [
@@ -294,7 +294,7 @@ def test_unicode_dfa_packets_preserve_permissive_scalar_decode_results() raises:
     var ptr = (
         bytes.unsafe_ptr()
         .unsafe_mut_cast[False]()
-        .unsafe_origin_cast[ImmutAnyOrigin]()
+        .unsafe_origin_cast[ImmAnyOrigin]()
     )
     for pattern in [String("(?s)(.+)!"), "(?s)(.+?)!", "([α-ω中日𐐀-𐐅]+)!"]:
         var regex = Regex(pattern)
@@ -324,7 +324,7 @@ def test_unicode_dfa_packets_preserve_permissive_scalar_decode_results() raises:
                             bytes[k] = unit[k % len(unit)]
                         bytes[bad] = UInt8(value)
                         bytes[size - 1] = 33
-                        var span = Span[UInt8, ImmutAnyOrigin](
+                        var span = Span[UInt8, ImmAnyOrigin](
                             unsafe_ptr=ptr, length=size
                         )
                         var found = matcher.pike.search(

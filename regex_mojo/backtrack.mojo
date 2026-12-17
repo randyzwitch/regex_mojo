@@ -34,7 +34,7 @@ struct Backtracker(Movable):
     def search(
         mut self,
         program: Program,
-        text: Span[UInt8, ImmutAnyOrigin],
+        text: Span[UInt8, ImmAnyOrigin],
         start: Int,
         end: Int,
         mut slots: List[Int],

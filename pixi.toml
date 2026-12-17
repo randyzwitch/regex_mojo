@@ -3,7 +3,6 @@ name = "regex_mojo"
 version = "0.1.0"
 description = "Unicode regular expressions with bounded automata and reusable matchers in pure Mojo"
 channels = [
-    "https://conda.modular.com/max-nightly",
     "https://conda.modular.com/max",
     "conda-forge",
     "https://prefix.dev/pixi-build-backends",
@@ -24,11 +23,11 @@ backend = { name = "pixi-build-rattler-build", version = ">=0.4.8,<1" }
 source = { path = "." }
 
 [package.run-dependencies]
-unicode_mojo = { git = "https://github.com/randyzwitch/unicode_mojo.git", rev = "7bd6ed0d6a7ca180846fd5ef09b74ed63e1dc4fa" }
+unicode_mojo = { git = "https://github.com/randyzwitch/unicode_mojo.git", rev = "f65f3cf8720214e52bee6d110539ba0bb3dc8d84" }
 
 [dependencies]
-unicode_mojo = { git = "https://github.com/randyzwitch/unicode_mojo.git", rev = "7bd6ed0d6a7ca180846fd5ef09b74ed63e1dc4fa" }
-mojo = ">=1.3.0.dev2026111005,<2"
+unicode_mojo = { git = "https://github.com/randyzwitch/unicode_mojo.git", rev = "f65f3cf8720214e52bee6d110539ba0bb3dc8d84" }
+mojo = ">=1.3.0,<2"
 
 [tasks]
 test = "python3 scripts/run_tests.py"

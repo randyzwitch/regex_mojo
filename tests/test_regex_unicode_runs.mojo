@@ -63,7 +63,7 @@ def test_unicode_runs_decode_every_unicode_scalar_in_both_directions() raises:
             _check_scalar[4](text, cp)
 
 
-def _check_consumed[width: Int](text: Span[UInt8, ImmutAnyOrigin]) raises:
+def _check_consumed[width: Int](text: Span[UInt8, ImmAnyOrigin]) raises:
     var end = _scan_width[width, False](text, 0, len(text), 128, 0x10FFFF)
     assert_true(end >= 0 and end <= len(text))
     var at = 0
@@ -91,14 +91,14 @@ def test_unicode_runs_preserve_malformed_bytes_truncation_and_slices() raises:
     var ptr = (
         bytes.unsafe_ptr()
         .unsafe_mut_cast[False]()
-        .unsafe_origin_cast[ImmutAnyOrigin]()
+        .unsafe_origin_cast[ImmAnyOrigin]()
     )
     for a in range(256):
         for b in range(256):
             for k in range(0, 64, 2):
                 bytes[k] = UInt8(a)
                 bytes[k + 1] = UInt8(b)
-            var span = Span[UInt8, ImmutAnyOrigin](unsafe_ptr=ptr, length=64)
+            var span = Span[UInt8, ImmAnyOrigin](unsafe_ptr=ptr, length=64)
             _check_consumed[2](span)
             _check_consumed[3](span)
             _check_consumed[4](span)
@@ -112,7 +112,7 @@ def test_unicode_runs_preserve_malformed_bytes_truncation_and_slices() raises:
                 bytes[bad] = UInt8(replacement)
                 for offset in [0, 1, 3, 15]:
                     for length in [15, 16, 17, 31, 32, 33, 64]:
-                        var span = Span[UInt8, ImmutAnyOrigin](
+                        var span = Span[UInt8, ImmAnyOrigin](
                             unsafe_ptr=ptr.unsafe_offset(offset), length=length
                         )
                         _check_consumed[2](span)

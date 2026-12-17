@@ -28,7 +28,7 @@ def scan_ascii_run[
 ](
     program: Program,
     pc: Int,
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     var at: Int,
     bound: Int,
 ) -> Int:

@@ -131,7 +131,7 @@ def _mask[width: Int, lanes: Int](rejected: SIMD[DType.bool, lanes]) -> UInt64:
 def _scan_width[
     width: Int, reverse: Bool
 ](
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     var at: Int,
     bound: Int,
     low: UInt32,
@@ -178,7 +178,7 @@ def _scan_class_width[
 ](
     program: Program,
     id: Int,
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     var at: Int,
     bound: Int,
 ) -> Int:
@@ -232,7 +232,7 @@ def scan_unicode_run[
 ](
     program: Program,
     pc: Int,
-    text: Span[UInt8, ImmutAnyOrigin],
+    text: Span[UInt8, ImmAnyOrigin],
     at: Int,
     bound: Int,
 ) -> Int:
